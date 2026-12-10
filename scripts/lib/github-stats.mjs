@@ -67,12 +67,20 @@ export function aggregateStats(rawUser) {
     }
   }
 
-  const weeklyTotals = weeks.map((week) =>
-    (week?.contributionDays ?? []).reduce((sum, day) => sum + (day?.contributionCount ?? 0), 0)
-  );
-  const last12 = weeklyTotals.slice(-12);
-  const weeklySeries =
-    last12.length < 12 ? [...Array(12 - last12.length).fill(0), ...last12] : last12;
+  const monthBuckets = new Map();
+  for (const day of allDays) {
+    const dateStr = typeof day?.date === 'string' ? day.date : '';
+    const monthKey = dateStr.length >= 7 ? dateStr.slice(0, 7) : 'unknown';
+    monthBuckets.set(monthKey, (monthBuckets.get(monthKey) ?? 0) + (day?.contributionCount ?? 0));
+  }
+  const orderedMonths = [...monthBuckets.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([, total]) => total);
+  const last12Months = orderedMonths.slice(-12);
+  const monthlySeries =
+    last12Months.length < 12
+      ? [...Array(12 - last12Months.length).fill(0), ...last12Months]
+      : last12Months;
 
   const langMap = new Map();
   for (const repo of repos) {
@@ -111,7 +119,7 @@ export function aggregateStats(rawUser) {
     totalStars,
     currentStreak,
     longestStreak,
-    weeklySeries,
+    monthlySeries,
     topLanguages,
   };
 }

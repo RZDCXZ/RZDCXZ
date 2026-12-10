@@ -119,9 +119,9 @@
   <!-- Right Main Typography -->
   <g transform="translate(362 56)">
     <!-- Status badge -->
-    <rect x="0" y="0" width="332" height="28" rx="14" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1"/>
+    <rect x="0" y="0" width="346" height="28" rx="14" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1"/>
     <circle class="led-dot" cx="16" cy="14" r="4" fill="#059669"/>
-    <text x="28" y="18.5" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">ENGINEERING · BUILDING IN PRODUCTION</text>
+    <text x="29" y="18.5" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">ENGINEERING · BUILDING IN PRODUCTION</text>
 
     <!-- Name + Handle -->
     <text x="0" y="92" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Evan Wang</text>
@@ -132,7 +132,7 @@
 
     <!-- Role + Blinking Terminal Cursor -->
     <text x="0" y="138" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="23" font-weight="700">Full-Stack &amp; AI Engineer</text>
-    <rect class="blink-cursor" x="348" y="120" width="11" height="21" rx="2" fill="#EA580C"/>
+    <rect class="blink-cursor" x="338" y="120" width="11" height="21" rx="2" fill="#EA580C"/>
 
     <!-- Tagline -->
     <text x="0" y="180" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17.5" font-weight="500">专注 TypeScript 全栈架构、AI 应用工程（RAG / Agents）与跨端产品交付</text>
@@ -141,24 +141,24 @@
     <g transform="translate(0 210)">
       
       <g transform="translate(0 0)" class="pill-fade pill-0">
-        <rect width="174" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
+        <rect width="188" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
         <circle cx="14" cy="16" r="3.2" fill="#0284C7"/>
-        <text x="26" y="20.5" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500">TypeScript Full-Stack</text>
+        <text x="25" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="500">TypeScript Full-Stack</text>
       </g>
-      <g transform="translate(186 0)" class="pill-fade pill-1">
-        <rect width="142" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
+      <g transform="translate(200 0)" class="pill-fade pill-1">
+        <rect width="152" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
         <circle cx="14" cy="16" r="3.2" fill="#EA580C"/>
-        <text x="26" y="20.5" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500">RAG &amp; AI Agents</text>
+        <text x="25" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="500">RAG &amp; AI Agents</text>
       </g>
-      <g transform="translate(340 0)" class="pill-fade pill-2">
-        <rect width="146" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
+      <g transform="translate(364 0)" class="pill-fade pill-2">
+        <rect width="154" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
         <circle cx="14" cy="16" r="3.2" fill="#0284C7"/>
-        <text x="26" y="20.5" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500">Expo &amp; Mini-App</text>
+        <text x="25" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="500">Expo &amp; Mini-App</text>
       </g>
-      <g transform="translate(498 0)" class="pill-fade pill-3">
-        <rect width="158" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
+      <g transform="translate(530 0)" class="pill-fade pill-3">
+        <rect width="172" height="32" rx="9" fill="#F1F6FC" stroke="#D6E4F2" stroke-width="1.2"/>
         <circle cx="14" cy="16" r="3.2" fill="#0284C7"/>
-        <text x="26" y="20.5" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500">End-to-End Systems</text>
+        <text x="25" y="20" fill="#1E293B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="500">End-to-End Systems</text>
       </g>
     </g>
   </g>

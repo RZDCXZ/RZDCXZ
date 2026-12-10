@@ -58,7 +58,7 @@ export function renderStatsSvg(stats, mode) {
   const t = getTheme(mode);
   const safeStats = stats || {};
   const languages = Array.isArray(safeStats.topLanguages) ? safeStats.topLanguages.slice(0, 5) : [];
-  const chart = buildChartPaths(safeStats.weeklySeries);
+  const chart = buildChartPaths(safeStats.monthlySeries);
 
   const kpis = [
     { label: 'YEARLY CONTRIBS', value: formatNumber(safeStats.totalContributions ?? 0), accent: t.accent },
@@ -106,7 +106,7 @@ export function renderStatsSvg(stats, mode) {
             <circle cx="5" cy="9" r="4" fill="${escapeXml(lang.color || '#64748B')}"/>
             <text x="18" y="13" fill="${t.textPrimary}" font-family="${FONT_MONO}" font-size="12" font-weight="600">${escapeXml(lang.name)}</text>
             <rect x="176" y="4" width="${barTrackW}" height="9" rx="4.5" fill="${t.trackBg}"/>
-            <rect x="176" y="4" width="${barW}" height="9" rx="4.5" fill="${escapeXml(lang.color || t.accent)}" class="lang-grow lg-${idx}"/>
+            <rect x="176" y="4" width="${barW}" height="9" rx="4.5" fill="${escapeXml(lang.color || t.accent)}" class="lang-shimmer lg-${idx}"/>
             <text x="510" y="13" text-anchor="end" fill="${t.textSecondary}" font-family="${FONT_MONO}" font-size="11.5" font-weight="600">${escapeXml(pctLabel)}</text>
           </g>`;
         })
@@ -115,7 +115,7 @@ export function renderStatsSvg(stats, mode) {
 
   return `<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title stats-desc">
   <title id="stats-title">GitHub Engineering Pulse &amp; Language Footprint</title>
-  <desc id="stats-desc">Live GitHub contribution metrics, 12-week activity sparkline, and public repository language distribution.</desc>
+  <desc id="stats-desc">Live GitHub contribution metrics, 12-month activity sparkline, and public repository language distribution.</desc>
   <defs>
     <linearGradient id="stats-bg-${mode}" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="${t.bgStart}"/>
@@ -138,42 +138,39 @@ export function renderStatsSvg(stats, mode) {
     </clipPath>
   </defs>
   <style>
-    @keyframes sparkDraw {
-      0% { stroke-dashoffset: 620; }
+    @keyframes pulseRun {
+      0% { stroke-dashoffset: 640; }
       100% { stroke-dashoffset: 0; }
     }
     @keyframes beaconPing {
       0% { transform: scale(0.7); opacity: 0.9; }
       75%, 100% { transform: scale(2.4); opacity: 0; }
     }
-    @keyframes barGrow {
-      0% { transform: scaleX(0.08); opacity: 0.4; }
-      100% { transform: scaleX(1); opacity: 1; }
+    @keyframes barBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
     }
     @keyframes dotBeat {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
     }
-    .spark-line {
-      stroke-dasharray: 620;
-      stroke-dashoffset: 0;
-      animation: sparkDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    .spark-pulse {
+      stroke-dasharray: 64 576;
+      animation: pulseRun 3.8s linear infinite;
     }
     .beacon-ring {
       transform-box: fill-box;
       transform-origin: center;
       animation: beaconPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-    .lang-grow {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: barGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .lang-shimmer {
+      animation: barBreath 3.6s ease-in-out infinite;
     }
-    .lg-0 { animation-delay: 0.08s; }
-    .lg-1 { animation-delay: 0.18s; }
-    .lg-2 { animation-delay: 0.28s; }
-    .lg-3 { animation-delay: 0.38s; }
-    .lg-4 { animation-delay: 0.48s; }
+    .lg-0 { animation-delay: 0s; }
+    .lg-1 { animation-delay: 0.45s; }
+    .lg-2 { animation-delay: 0.9s; }
+    .lg-3 { animation-delay: 1.35s; }
+    .lg-4 { animation-delay: 1.8s; }
     .live-dot { animation: dotBeat 2.2s ease-in-out infinite; }
   </style>
 
@@ -193,13 +190,14 @@ export function renderStatsSvg(stats, mode) {
     ${kpiMarkup}
 
     <!-- Sparkline header -->
-    <text x="22" y="102" fill="${t.textMuted}" font-family="${FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.6">12-WEEK CONTRIBUTION CADENCE</text>
-    <text x="530" y="102" text-anchor="end" fill="${t.textMuted}" font-family="${FONT_MONO}" font-size="10.5">PEAK ${escapeXml(formatNumber(chart.maxVal))}/WK</text>
+    <text x="22" y="102" fill="${t.textMuted}" font-family="${FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.6">12-MONTH CONTRIBUTION CADENCE</text>
+    <text x="530" y="102" text-anchor="end" fill="${t.textMuted}" font-family="${FONT_MONO}" font-size="10.5">PEAK ${escapeXml(formatNumber(chart.maxVal))}/MO</text>
 
     <!-- Baseline + Sparkline area & line -->
     <line x1="22" y1="166" x2="530" y2="166" stroke="${t.cardBorder}" stroke-width="1" stroke-dasharray="3 4"/>
     <path d="${chart.areaPath}" fill="url(#spark-fill-${mode})"/>
-    <path d="${chart.linePath}" stroke="url(#spark-stroke-${mode})" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" class="spark-line"/>
+    <path d="${chart.linePath}" stroke="url(#spark-stroke-${mode})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
+    <path d="${chart.linePath}" stroke="${t.accentBright}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" class="spark-pulse"/>
     <circle cx="${chart.lastPoint.x}" cy="${chart.lastPoint.y}" r="5.5" fill="${t.warm}" class="beacon-ring"/>
     <circle cx="${chart.lastPoint.x}" cy="${chart.lastPoint.y}" r="4" fill="${t.warm}" stroke="${t.cardBg}" stroke-width="1.8"/>
   </g>

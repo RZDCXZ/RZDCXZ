@@ -62,14 +62,16 @@ test('renderStackSvg produces 4-column animated tech matrix for both themes', ()
 import { aggregateStats } from '../scripts/lib/github-stats.mjs';
 import { renderStatsSvg } from '../scripts/lib/render-stats.mjs';
 
-test('aggregateStats computes totals, streaks, 12-week series, and top 5 languages', () => {
+test('aggregateStats computes totals, streaks, 12-month series, and top 5 languages', () => {
   const weeks = Array.from({ length: 14 }, (_, wIdx) => ({
     contributionDays: Array.from({ length: 7 }, (_, dIdx) => {
       const dayNumber = wIdx * 7 + dIdx;
       const isActive = dayNumber >= 92 && dayNumber <= 96; // 5-day streak ending yesterday
       const earlierStreak = dayNumber >= 20 && dayNumber <= 27; // 8-day longest streak
       const count = isActive ? 3 : earlierStreak ? 2 : 0;
-      return { date: `2026-01-${String(dayNumber + 1).padStart(2, '0')}`, contributionCount: count };
+      const month = String((wIdx % 12) + 1).padStart(2, '0');
+      const day = String(dIdx + 1).padStart(2, '0');
+      return { date: `2026-${month}-${day}`, contributionCount: count };
     }),
   }));
 
@@ -116,7 +118,7 @@ test('aggregateStats computes totals, streaks, 12-week series, and top 5 languag
   assert.equal(stats.totalStars, 7);
   assert.equal(stats.currentStreak, 5);
   assert.equal(stats.longestStreak, 8);
-  assert.equal(stats.weeklySeries.length, 12);
+  assert.equal(stats.monthlySeries.length, 12);
   assert.equal(stats.topLanguages.length, 5);
   assert.equal(stats.topLanguages[0].name, 'TypeScript');
   assert.ok(stats.topLanguages[0].percent > stats.topLanguages[1].percent);
@@ -146,7 +148,7 @@ test('renderStatsSvg handles zero contributions, empty repos, tiny percentages, 
     totalStars: 12,
     currentStreak: 14,
     longestStreak: 42,
-    weeklySeries: [10, 40, 25, 80, 120, 60, 95, 110, 150, 180, 210, 165],
+    monthlySeries: [10, 40, 25, 80, 120, 60, 95, 110, 150, 180, 210, 165],
     topLanguages: [
       { name: 'TypeScript', color: '#3178c6', percent: 99.9 },
       { name: 'C&C++ <Core>', color: '#f34b7d', percent: 0.1 },
@@ -159,5 +161,7 @@ test('renderStatsSvg handles zero contributions, empty repos, tiny percentages, 
     assert.ok(svg.includes('3,941'), 'formats large numbers with commas');
     assert.ok(svg.includes('C&amp;C++ &lt;Core&gt;'), 'escapes XML special characters in language names');
     assert.ok(svg.includes('0.1%'), 'renders tiny percentage label');
+    assert.ok(svg.includes('12-MONTH CONTRIBUTION CADENCE'), 'displays 12-month cadence label');
+    assert.doesNotMatch(svg, /scaleX\(0\.08\)/, 'must not shrink bars to 8% at frame 0');
   }
 });

@@ -1,10 +1,10 @@
 import { FONT_MONO, FONT_SANS, escapeXml, getTheme } from './themes.mjs';
 
 const HERO_PILLS = [
-  { label: 'TypeScript Full-Stack', width: 174 },
-  { label: 'RAG & AI Agents', width: 142 },
-  { label: 'Expo & Mini-App', width: 146 },
-  { label: 'End-to-End Systems', width: 158 },
+  { label: 'TypeScript Full-Stack', width: 188 },
+  { label: 'RAG & AI Agents', width: 152 },
+  { label: 'Expo & Mini-App', width: 154 },
+  { label: 'End-to-End Systems', width: 172 },
 ];
 
 export function renderHeroSvg(mode) {
@@ -18,7 +18,7 @@ export function renderHeroSvg(mode) {
       <g transform="translate(${x} 0)" class="pill-fade pill-${idx}">
         <rect width="${pill.width}" height="32" rx="9" fill="${t.pillBg}" stroke="${t.pillBorder}" stroke-width="1.2"/>
         <circle cx="14" cy="16" r="3.2" fill="${idx === 1 ? t.warm : t.accent}"/>
-        <text x="26" y="20.5" fill="${t.pillText}" font-family="${FONT_MONO}" font-size="12.5" font-weight="500">${escapeXml(pill.label)}</text>
+        <text x="25" y="20" fill="${t.pillText}" font-family="${FONT_MONO}" font-size="11.8" font-weight="500">${escapeXml(pill.label)}</text>
       </g>`;
   }).join('');
 
@@ -143,9 +143,9 @@ export function renderHeroSvg(mode) {
   <!-- Right Main Typography -->
   <g transform="translate(362 56)">
     <!-- Status badge -->
-    <rect x="0" y="0" width="332" height="28" rx="14" fill="${t.accentSoft}" stroke="${t.accentSoftBorder}" stroke-width="1"/>
+    <rect x="0" y="0" width="346" height="28" rx="14" fill="${t.accentSoft}" stroke="${t.accentSoftBorder}" stroke-width="1"/>
     <circle class="led-dot" cx="16" cy="14" r="4" fill="${t.green}"/>
-    <text x="28" y="18.5" fill="${t.accent}" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.8">ENGINEERING · BUILDING IN PRODUCTION</text>
+    <text x="29" y="18.5" fill="${t.accent}" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.8">ENGINEERING · BUILDING IN PRODUCTION</text>
 
     <!-- Name + Handle -->
     <text x="0" y="92" fill="${t.textPrimary}" font-family="${FONT_SANS}" font-size="52" font-weight="800" letter-spacing="-1.2">Evan Wang</text>
@@ -156,7 +156,7 @@ export function renderHeroSvg(mode) {
 
     <!-- Role + Blinking Terminal Cursor -->
     <text x="0" y="138" fill="${t.accent}" font-family="${FONT_MONO}" font-size="23" font-weight="700">Full-Stack &amp; AI Engineer</text>
-    <rect class="blink-cursor" x="348" y="120" width="11" height="21" rx="2" fill="${t.warm}"/>
+    <rect class="blink-cursor" x="338" y="120" width="11" height="21" rx="2" fill="${t.warm}"/>
 
     <!-- Tagline -->
     <text x="0" y="180" fill="${t.textSecondary}" font-family="${FONT_SANS}" font-size="17.5" font-weight="500">专注 TypeScript 全栈架构、AI 应用工程（RAG / Agents）与跨端产品交付</text>
