@@ -1,0 +1,162 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stats-title stats-desc">
+  <title id="stats-title">GitHub Engineering Pulse &amp; Language Footprint</title>
+  <desc id="stats-desc">Live GitHub contribution metrics, 12-week activity sparkline, and public repository language distribution.</desc>
+  <defs>
+    <linearGradient id="stats-bg-light" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F9FC"/>
+      <stop offset="100%" stop-color="#EAF2FA"/>
+    </linearGradient>
+    <linearGradient id="spark-fill-light" x1="0" y1="108" x2="0" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="spark-stroke-light" x1="22" y1="0" x2="530" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <clipPath id="stats-clip-light">
+      <rect width="1200" height="280" rx="22"/>
+    </clipPath>
+    <clipPath id="lang-bar-clip-light">
+      <rect x="0" y="0" width="510" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes sparkDraw {
+      0% { stroke-dashoffset: 620; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes beaconPing {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes barGrow {
+      0% { transform: scaleX(0.08); opacity: 0.4; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes dotBeat {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .spark-line {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 0;
+      animation: sparkDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+    .beacon-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beaconPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .lang-grow {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: barGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .lg-0 { animation-delay: 0.08s; }
+    .lg-1 { animation-delay: 0.18s; }
+    .lg-2 { animation-delay: 0.28s; }
+    .lg-3 { animation-delay: 0.38s; }
+    .lg-4 { animation-delay: 0.48s; }
+    .live-dot { animation: dotBeat 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#stats-clip-light)">
+    <rect width="1200" height="280" fill="url(#stats-bg-light)"/>
+    <rect x="36" y="48" width="1128" height="1" fill="#D5E2F0"/>
+  </g>
+
+  <!-- Section header -->
+  <circle cx="44" cy="30" r="4.5" fill="#059669" class="live-dot"/>
+  <text x="58" y="34.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="1.2">ENGINEERING PULSE &amp; CODEBASE</text>
+  <text x="1164" y="34.5" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing="0.8">AUTO-SYNCED VIA GITHUB ACTIONS</text>
+
+  <!-- Left Panel: Engineering Pulse + 12-week Sparkline -->
+  <g transform="translate(36 64)">
+    <rect width="554" height="190" rx="16" fill="#FFFFFF" stroke="#D5E2F0" stroke-width="1.2"/>
+    
+      <g transform="translate(20 16)">
+        <rect width="162" height="66" rx="12" fill="#F8FBFF" stroke="#D5E2F0" stroke-width="1"/>
+        <circle cx="14" cy="18" r="3" fill="#0284C7"/>
+        <text x="24" y="21.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.6">YEARLY CONTRIBS</text>
+        <text x="14" y="52" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="800">502</text>
+      </g>
+      <g transform="translate(196 16)">
+        <rect width="162" height="66" rx="12" fill="#F8FBFF" stroke="#D5E2F0" stroke-width="1"/>
+        <circle cx="14" cy="18" r="3" fill="#4F46E5"/>
+        <text x="24" y="21.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.6">PUBLIC REPOS</text>
+        <text x="14" y="52" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="800">20</text>
+      </g>
+      <g transform="translate(372 16)">
+        <rect width="162" height="66" rx="12" fill="#F8FBFF" stroke="#D5E2F0" stroke-width="1"/>
+        <circle cx="14" cy="18" r="3" fill="#EA580C"/>
+        <text x="24" y="21.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.6">BEST STREAK</text>
+        <text x="14" y="52" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="800">10d</text>
+      </g>
+
+    <!-- Sparkline header -->
+    <text x="22" y="102" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.6">12-WEEK CONTRIBUTION CADENCE</text>
+    <text x="530" y="102" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">PEAK 1/WK</text>
+
+    <!-- Baseline + Sparkline area & line -->
+    <line x1="22" y1="166" x2="530" y2="166" stroke="#D5E2F0" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 166 L 252.9 166 L 299.1 166 L 345.3 112 L 391.5 166 L 437.6 166 L 483.8 166 L 530 166 L 530 166 L 22 166 Z" fill="url(#spark-fill-light)"/>
+    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 166 L 252.9 166 L 299.1 166 L 345.3 112 L 391.5 166 L 437.6 166 L 483.8 166 L 530 166" stroke="url(#spark-stroke-light)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" class="spark-line"/>
+    <circle cx="530" cy="166" r="5.5" fill="#EA580C" class="beacon-ring"/>
+    <circle cx="530" cy="166" r="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.8"/>
+  </g>
+
+  <!-- Right Panel: Top Languages -->
+  <g transform="translate(610 64)">
+    <rect width="554" height="190" rx="16" fill="#FFFFFF" stroke="#D5E2F0" stroke-width="1.2"/>
+    <text x="22" y="32" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="0.8">TOP LANGUAGES</text>
+    <text x="532" y="32" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">PUBLIC REPOS · NON-FORK</text>
+
+    <g transform="translate(22 44)">
+      
+      <g clip-path="url(#lang-bar-clip-light)">
+        <rect x="0" y="0" width="438.3" height="10" fill="#3178c6"/><rect x="438.3" y="0" width="30.6" height="10" fill="#336790"/><rect x="468.9" y="0" width="16.8" height="10" fill="#f1e05a"/><rect x="485.7" y="0" width="16.3" height="10" fill="#663399"/><rect x="502" y="0" width="8" height="10" fill="#e34c26"/>
+      </g>
+    </g>
+
+    
+          <g transform="translate(22 66)">
+            <circle cx="5" cy="9" r="4" fill="#3178c6"/>
+            <text x="18" y="13" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">TypeScript</text>
+            <rect x="176" y="4" width="248" height="9" rx="4.5" fill="#E2ECF5"/>
+            <rect x="176" y="4" width="213.3" height="9" rx="4.5" fill="#3178c6" class="lang-grow lg-0"/>
+            <text x="510" y="13" text-anchor="end" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">86.0%</text>
+          </g>
+          <g transform="translate(22 90)">
+            <circle cx="5" cy="9" r="4" fill="#336790"/>
+            <text x="18" y="13" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">PLpgSQL</text>
+            <rect x="176" y="4" width="248" height="9" rx="4.5" fill="#E2ECF5"/>
+            <rect x="176" y="4" width="14.9" height="9" rx="4.5" fill="#336790" class="lang-grow lg-1"/>
+            <text x="510" y="13" text-anchor="end" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">6.0%</text>
+          </g>
+          <g transform="translate(22 114)">
+            <circle cx="5" cy="9" r="4" fill="#f1e05a"/>
+            <text x="18" y="13" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">JavaScript</text>
+            <rect x="176" y="4" width="248" height="9" rx="4.5" fill="#E2ECF5"/>
+            <rect x="176" y="4" width="8.2" height="9" rx="4.5" fill="#f1e05a" class="lang-grow lg-2"/>
+            <text x="510" y="13" text-anchor="end" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">3.3%</text>
+          </g>
+          <g transform="translate(22 138)">
+            <circle cx="5" cy="9" r="4" fill="#663399"/>
+            <text x="18" y="13" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">CSS</text>
+            <rect x="176" y="4" width="248" height="9" rx="4.5" fill="#E2ECF5"/>
+            <rect x="176" y="4" width="7.9" height="9" rx="4.5" fill="#663399" class="lang-grow lg-3"/>
+            <text x="510" y="13" text-anchor="end" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">3.2%</text>
+          </g>
+          <g transform="translate(22 162)">
+            <circle cx="5" cy="9" r="4" fill="#e34c26"/>
+            <text x="18" y="13" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600">HTML</text>
+            <rect x="176" y="4" width="248" height="9" rx="4.5" fill="#E2ECF5"/>
+            <rect x="176" y="4" width="6" height="9" rx="4.5" fill="#e34c26" class="lang-grow lg-4"/>
+            <text x="510" y="13" text-anchor="end" fill="#334155" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">0.9%</text>
+          </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="278" rx="21" stroke="#CDDCEB" stroke-width="1.5"/>
+</svg>

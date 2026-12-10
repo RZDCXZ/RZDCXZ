@@ -58,3 +58,106 @@ test('renderStackSvg produces 4-column animated tech matrix for both themes', ()
     }
   }
 });
+
+import { aggregateStats } from '../scripts/lib/github-stats.mjs';
+import { renderStatsSvg } from '../scripts/lib/render-stats.mjs';
+
+test('aggregateStats computes totals, streaks, 12-week series, and top 5 languages', () => {
+  const weeks = Array.from({ length: 14 }, (_, wIdx) => ({
+    contributionDays: Array.from({ length: 7 }, (_, dIdx) => {
+      const dayNumber = wIdx * 7 + dIdx;
+      const isActive = dayNumber >= 92 && dayNumber <= 96; // 5-day streak ending yesterday
+      const earlierStreak = dayNumber >= 20 && dayNumber <= 27; // 8-day longest streak
+      const count = isActive ? 3 : earlierStreak ? 2 : 0;
+      return { date: `2026-01-${String(dayNumber + 1).padStart(2, '0')}`, contributionCount: count };
+    }),
+  }));
+
+  const rawUser = {
+    repositories: {
+      totalCount: 20,
+      nodes: [
+        {
+          name: 'app-a',
+          stargazerCount: 3,
+          languages: {
+            edges: [
+              { size: 8000, node: { name: 'TypeScript', color: '#3178c6' } },
+              { size: 1500, node: { name: 'PLpgSQL', color: '#336790' } },
+              { size: 200, node: { name: 'Astro', color: '#ff5a03' } },
+            ],
+          },
+        },
+        {
+          name: 'app-b',
+          stargazerCount: 4,
+          languages: {
+            edges: [
+              { size: 1000, node: { name: 'TypeScript', color: '#3178c6' } },
+              { size: 500, node: { name: 'JavaScript', color: '#f1e05a' } },
+              { size: 300, node: { name: 'CSS', color: '#663399' } },
+              { size: 50, node: { name: 'Dockerfile', color: '#384d54' } },
+            ],
+          },
+        },
+      ],
+    },
+    contributionsCollection: {
+      contributionCalendar: {
+        totalContributions: 502,
+        weeks,
+      },
+    },
+  };
+
+  const stats = aggregateStats(rawUser);
+  assert.equal(stats.totalContributions, 502);
+  assert.equal(stats.publicRepos, 20);
+  assert.equal(stats.totalStars, 7);
+  assert.equal(stats.currentStreak, 5);
+  assert.equal(stats.longestStreak, 8);
+  assert.equal(stats.weeklySeries.length, 12);
+  assert.equal(stats.topLanguages.length, 5);
+  assert.equal(stats.topLanguages[0].name, 'TypeScript');
+  assert.ok(stats.topLanguages[0].percent > stats.topLanguages[1].percent);
+});
+
+test('renderStatsSvg handles zero contributions, empty repos, tiny percentages, and XML-unsafe language names', () => {
+  const zeroStats = aggregateStats({
+    repositories: { totalCount: 0, nodes: [] },
+    contributionsCollection: {
+      contributionCalendar: {
+        totalContributions: 0,
+        weeks: [{ contributionDays: [{ date: '2026-12-10', contributionCount: 0 }] }],
+      },
+    },
+  });
+
+  for (const mode of ['light', 'dark']) {
+    const svg = renderStatsSvg(zeroStats, mode);
+    assertCamoSafeSvg(svg, `stats-zero-${mode}`);
+    assert.match(svg, /viewBox="0 0 1200 280"/);
+    assert.match(svg, /No public language data/);
+  }
+
+  const edgeStats = {
+    totalContributions: 3941,
+    publicRepos: 24,
+    totalStars: 12,
+    currentStreak: 14,
+    longestStreak: 42,
+    weeklySeries: [10, 40, 25, 80, 120, 60, 95, 110, 150, 180, 210, 165],
+    topLanguages: [
+      { name: 'TypeScript', color: '#3178c6', percent: 99.9 },
+      { name: 'C&C++ <Core>', color: '#f34b7d', percent: 0.1 },
+    ],
+  };
+
+  for (const mode of ['light', 'dark']) {
+    const svg = renderStatsSvg(edgeStats, mode);
+    assertCamoSafeSvg(svg, `stats-edge-${mode}`);
+    assert.ok(svg.includes('3,941'), 'formats large numbers with commas');
+    assert.ok(svg.includes('C&amp;C++ &lt;Core&gt;'), 'escapes XML special characters in language names');
+    assert.ok(svg.includes('0.1%'), 'renders tiny percentage label');
+  }
+});
