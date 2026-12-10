@@ -88,8 +88,8 @@ export function renderHeroSvg(mode) {
     }
     .bot-group { animation: botFloat 5.2s ease-in-out infinite; }
     .bot-shadow { transform-origin: 185px 318px; animation: shadowScale 5.2s ease-in-out infinite; }
-    .eye-left { transform-origin: 118px 136px; animation: eyeBlink 5.4s ease-in-out infinite; }
-    .eye-right { transform-origin: 202px 136px; animation: eyeBlink 5.4s ease-in-out infinite; }
+    .eye-left { transform-origin: 80px 90px; animation: eyeBlink 5.4s ease-in-out infinite; }
+    .eye-right { transform-origin: 164px 90px; animation: eyeBlink 5.4s ease-in-out infinite; }
     .blink-cursor { animation: cursorBlink 1.05s steps(1, end) infinite; }
     .led-dot { animation: ledPulse 2.4s ease-in-out infinite; }
     .orb-float { animation: orbDrift 8s ease-in-out infinite; }

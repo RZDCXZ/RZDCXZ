@@ -42,6 +42,8 @@ test('renderHeroSvg produces valid animated Camo-safe SVG for both themes', () =
     assert.match(svg, /@RZDCXZ/);
     assert.match(svg, /Full-Stack &amp; AI Engineer/);
     assert.match(svg, mode === 'light' ? /#F6F9FC/ : /#071324/);
+    assert.match(svg, /\.eye-left\s*\{\s*transform-origin:\s*80px 90px;/, 'left eye origin must match rect local center (64+16, 74+16)');
+    assert.match(svg, /\.eye-right\s*\{\s*transform-origin:\s*164px 90px;/, 'right eye origin must match rect local center (148+16, 74+16)');
   }
 });
 
