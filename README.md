@@ -1,54 +1,68 @@
 <p align="center">
-  <img src="assets/header.svg" alt="小宇 Mono｜把软件想法，一步步做出来" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+    <img alt="Evan Wang (@RZDCXZ) — Full-Stack & AI Engineer" src="assets/hero-light.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
-  <strong>从想法到上线，一人全程负责</strong>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg" />
+    <img alt="Technical Capabilities Matrix" src="assets/stack-light.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/RZDCXZ?tab=repositories">作品</a>
-  ·
-  <a href="https://why-myblog.vercel.app">博客</a>
-  ·
-  <a href="https://space.bilibili.com/252180571">B 站</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+    <img alt="GitHub Engineering Pulse & Codebase" src="assets/stats-light.svg" width="100%" />
+  </picture>
 </p>
 
-## 你好，我是小宇
+### Featured Engineering
 
-我帮个人、创业者和小团队把软件想法一步步做出来。需求梳理、界面设计、开发、测试、部署，都由我本人负责，沟通不转手。
-
-我重视清楚的范围、可验证的交付和长期可维护性。这里的非客户项目都会明确标注为演示项目，不用概念图冒充已经落地的产品。
-
-## 精选作品
-
-| 项目 | 解决的问题 | 状态 |
-| --- | --- | --- |
-| [GroundedDesk](https://github.com/RZDCXZ/grounded-desk) | 把企业知识变成有引用、会拒答、可持续改进的智能客服 | 演示项目 · 可在线访问 |
-| [Torquelis 询盘运营](https://github.com/RZDCXZ/b2b-inquiry-site) | 双语产品目录、询盘管理、角色权限与可重复演示 | 演示项目 · 持续迭代 |
-| [茸光宠物洗护](https://github.com/RZDCXZ/store-appointment) | 微信小程序、管理后台与 API 组成的预约排班系统 | 演示项目 · 持续迭代 |
-| [批发经营台账](https://github.com/RZDCXZ/wholesale-ops) | 面向小型批发商的多角色账号管理与业务审计 | 演示项目 · 持续迭代 |
-
-## 可以找我做
-
-- 小程序、App、Web 网站与 Web 应用
-- 管理后台、内部工具和各类实用小工具
-- 已有软件修改、功能小改、Bug 修复与持续迭代
-- 公开数据采集（爬虫）、数据清洗与定时自动化
-- 部署上线、环境配置与后续维护
-
-```text
-需求梳理  →  原型与方案  →  分阶段开发  →  测试验收  →  部署维护
-```
-
-常用技术：`TypeScript` · `React` · `Next.js` · `Node.js` · `NestJS` · `PostgreSQL` · `Supabase` · `Docker` · `Playwright`
-
-## 联系与合作
-
-**免费咨询｜新客户首单有优惠**
-
-如果你有软件想法，欢迎通过 [B 站私信](https://space.bilibili.com/252180571) 联系我。带上你想解决的问题、预算范围和期望时间，我会先帮你判断能否实现，以及适合从哪一步开始。
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/RZDCXZ/grounded-desk">GroundedDesk</a></strong> &nbsp;·&nbsp; <a href="https://grounded-desk.vercel.app">Live Demo ↗</a><br/>
+      <sub>企业知识库 RAG 智能客服：支持引用溯源、置信拒答、离线评测与发布门禁。</sub><br/><br/>
+      <code>TypeScript</code> <code>Next.js</code> <code>RAG</code> <code>Offline Evals</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/RZDCXZ/lingling-bot">lingling-bot</a></strong><br/>
+      <sub>基于 NapCat OneBot 11 WebSocket 与本地 Codex CLI 的多模态群聊 AI 机器人，支持上下文判断、联网检索与每日图文早报。</sub><br/><br/>
+      <code>TypeScript</code> <code>WebSocket</code> <code>AI Agent</code> <code>Codex CLI</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/RZDCXZ/still-wave">Still Wave（静潮）</a></strong><br/>
+      <sub>本地优先的跨端状态调节 App（iOS &amp; Android），内置环境音按需离线缓存、会话记录与浅深双主题架构。</sub><br/><br/>
+      <code>TypeScript</code> <code>Expo</code> <code>React Native</code> <code>Offline-First</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/RZDCXZ/b2b-inquiry-site">Torquelis Inquiry</a></strong><br/>
+      <sub>双语 B2B 产品目录与询盘运营系统，完整覆盖多角色 RBAC 权限控制、数据审计与可重复演示链路。</sub><br/><br/>
+      <code>Next.js</code> <code>PostgreSQL</code> <code>RBAC</code> <code>Full-Stack</code>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <sub>Independent software designer &amp; developer · Available for remote projects</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg" />
+    <img alt="GitHub Contribution Snake" src="assets/snake-light.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/RZDCXZ?tab=repositories">Repositories</a>
+  &nbsp;·&nbsp;
+  <a href="https://space.bilibili.com/252180571">Bilibili</a>
+  <br/>
+  <sub>Evan Wang (@RZDCXZ) · Full-Stack &amp; AI Engineer · Open to interesting engineering collaborations</sub>
 </p>
