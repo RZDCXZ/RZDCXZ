@@ -98,11 +98,11 @@
 
     <!-- Baseline + Sparkline area & line -->
     <line x1="22" y1="166" x2="530" y2="166" stroke="#1A3452" stroke-width="1" stroke-dasharray="3 4"/>
-    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 166 L 252.9 165.2 L 299.1 132.9 L 345.3 112 L 391.5 166 L 437.6 166 L 483.8 165.8 L 530 165 L 530 166 L 22 166 Z" fill="url(#spark-fill-dark)"/>
-    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 166 L 252.9 165.2 L 299.1 132.9 L 345.3 112 L 391.5 166 L 437.6 166 L 483.8 165.8 L 530 165" stroke="url(#spark-stroke-dark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
-    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 166 L 252.9 165.2 L 299.1 132.9 L 345.3 112 L 391.5 166 L 437.6 166 L 483.8 165.8 L 530 165" stroke="#38E8F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" class="spark-pulse"/>
-    <circle cx="530" cy="165" r="5.5" fill="#F67C33" class="beacon-ring"/>
-    <circle cx="530" cy="165" r="4" fill="#F67C33" stroke="#0B1A2E" stroke-width="1.8"/>
+    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 165.2 L 252.9 132.9 L 299.1 112 L 345.3 166 L 391.5 166 L 437.6 165.8 L 483.8 165 L 530 166 L 530 166 L 22 166 Z" fill="url(#spark-fill-dark)"/>
+    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 165.2 L 252.9 132.9 L 299.1 112 L 345.3 166 L 391.5 166 L 437.6 165.8 L 483.8 165 L 530 166" stroke="url(#spark-stroke-dark)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88"/>
+    <path d="M 22 166 L 68.2 166 L 114.4 166 L 160.5 166 L 206.7 165.2 L 252.9 132.9 L 299.1 112 L 345.3 166 L 391.5 166 L 437.6 165.8 L 483.8 165 L 530 166" stroke="#38E8F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" class="spark-pulse"/>
+    <circle cx="530" cy="166" r="5.5" fill="#F67C33" class="beacon-ring"/>
+    <circle cx="530" cy="166" r="4" fill="#F67C33" stroke="#0B1A2E" stroke-width="1.8"/>
   </g>
 
   <!-- Right Panel: Top Languages -->
